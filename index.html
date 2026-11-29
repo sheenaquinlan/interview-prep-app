@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Interview Prep &amp; Answer Builder</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Interview Prep home">
+        <span class="brand-mark" aria-hidden="true">i</span>
+        <span>Interview Prep</span>
+      </a>
+      <span class="save-status" id="save-status" role="status">Saved in this browser</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</p>
+      <h1 id="page-title">Show up ready.</h1>
+      <p class="intro-copy">See how your experience matches a role, find useful areas to focus on, and build thoughtful answers for the interview.</p>
+    </section>
+
+    <section class="cv-panel panel" aria-labelledby="cv-heading">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">01 / YOUR BACKGROUND</p>
+          <h2 id="cv-heading">Start with your CV</h2>
+        </div>
+        <span class="optional-label">Private to this browser</span>
+      </div>
+      <label class="upload-zone" for="cv-file">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <span><strong>Choose a file</strong> or browse your device</span>
+        <span class="upload-hint">TXT or Word (.docx) · Your file stays on your device</span>
+        <input id="cv-file" type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      </label>
+      <label class="visually-hidden" for="cv-text">Paste your CV text</label>
+      <textarea id="cv-text" class="cv-textarea" placeholder="Or paste your CV here...&#10;&#10;Include your experience, projects, skills, education, and anything else you'd like to practice discussing." rows="7"></textarea>
+      <p class="field-hint">Your CV stays in this browser and helps personalize your questions.</p>
+      <p id="file-error" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <section class="job-panel panel" aria-labelledby="job-heading">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">02 / TARGET ROLE</p>
+          <h2 id="job-heading">Add the job description</h2>
+        </div>
+        <span class="optional-label">Optional, but recommended</span>
+      </div>
+      <label class="visually-hidden" for="job-description">Paste the job description</label>
+      <textarea id="job-description" class="cv-textarea job-textarea" placeholder="Paste the job description here...&#10;&#10;Include the responsibilities, skills, and qualifications so we can compare them with your CV." rows="7"></textarea>
+      <div class="cv-footer">
+        <span>Get a keyword-based fit estimate, focus areas, and role-specific questions.</span>
+        <button id="generate-button" class="button button-primary" type="button">Build my prep set <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="question-area" aria-live="polite">
+      <section id="fit-report" class="fit-report panel" aria-labelledby="fit-heading" hidden>
+        <div class="fit-report-heading">
+          <div>
+            <p class="step-label">YOUR ROLE FIT SNAPSHOT</p>
+            <h2 id="fit-heading">How your experience lines up</h2>
+          </div>
+          <span id="fit-score" class="fit-score" aria-label="Estimated keyword match">—</span>
+        </div>
+        <p id="fit-summary" class="fit-summary"></p>
+        <p class="fit-disclaimer">This is a simple keyword comparison, not a hiring prediction. A skill missing from your CV may simply need clearer evidence.</p>
+        <div class="fit-columns">
+          <section class="fit-list fit-strengths" aria-labelledby="strengths-heading">
+            <h3 id="strengths-heading">Already in your CV</h3>
+            <ul id="matched-skills"></ul>
+          </section>
+          <section class="fit-list fit-focus" aria-labelledby="focus-heading">
+            <h3 id="focus-heading">Areas to focus on</h3>
+            <ul id="missing-skills"></ul>
+          </section>
+        </div>
+      </section>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">✳</span>
+        <p>Your practice set will appear here</p>
+        <span>Add your CV and job description, then build your prep set.</span>
+      </div>
+      <div id="question-groups"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Made for clearer thinking and calmer interviews.</span>
+      <span>Answers are saved automatically on this device.</span>
+    </footer>
+  </main>
+</body>
+</html>
